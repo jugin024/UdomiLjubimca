@@ -1,1 +1,1 @@
-#Frontend Vue 2 wip
+#Frontend Vue 3 + Tailwind wip
