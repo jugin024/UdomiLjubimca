@@ -88,7 +88,7 @@ export const zivotinje = [
     id: 8,
     ime: 'Šime',
     vrsta: 'gmaz',
-    pasmina: 'crvenouhom kornjača',
+    pasmina: 'crvenouha kornjača',
     spol: 'muški',
     dob: 20,
     velicina: 'mala',
