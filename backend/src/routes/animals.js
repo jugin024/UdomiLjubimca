@@ -1,8 +1,22 @@
 import express from 'express';
+import { body, validationResult } from 'express-validator';
 import { zivotinje } from '../data/zivotinje.js';
 import { zahtjevi } from '../data/zahtjevi.js';
 
 const router = express.Router();
+
+// provjere za upitnik kod slanja zahtjeva
+const provjereZahtjeva = [
+  body('upitnik.stanovanje')
+    .isIn(['stan', 'kuća'])
+    .withMessage('Stanovanje mora biti stan ili kuća.'),
+  body('upitnik.imaDvoriste')
+    .isBoolean()
+    .withMessage('Polje imaDvoriste mora biti true ili false.'),
+  body('upitnik.poruka')
+    .isLength({ max: 500 })
+    .withMessage('Poruka smije imati najviše 500 znakova.'),
+];
 
 // sve životinje
 router.get('/', (req, res) => {
@@ -27,7 +41,12 @@ router.get('/:id', (req, res) => {
 });
 
 // novi zahtjev
-router.post('/:id/requests', (req, res) => {
+router.post('/:id/requests', provjereZahtjeva, (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
+
   const zivotinjaId = Number(req.params.id);
   const zivotinja = zivotinje.find((zivotinja) => zivotinja.id === zivotinjaId);
 
@@ -43,7 +62,14 @@ router.post('/:id/requests', (req, res) => {
     zivotinjaId: zivotinjaId,
     korisnikId: 1,
     status: 'poslan',
-    upitnik: req.body.upitnik,
+    // spremamo samo polja upitnika koja poznajemo, ostalo ignoriramo
+    upitnik: {
+      stanovanje: req.body.upitnik.stanovanje,
+      imaDvoriste: req.body.upitnik.imaDvoriste,
+      drugeZivotinje: req.body.upitnik.drugeZivotinje,
+      iskustvo: req.body.upitnik.iskustvo,
+      poruka: req.body.upitnik.poruka,
+    },
     povijest: [{ status: 'poslan', vrijeme: new Date().toISOString(), komentar: '' }],
   };
   zahtjevi.push(noviZahtjev);
