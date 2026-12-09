@@ -1,0 +1,451 @@
+{
+  "info": {
+    "_postman_id": "c087260d-1fcb-4a21-9fc8-b526022dbce7",
+    "name": "UdomiLjubimca",
+    "description": "Mock backend za UdomiLjubimca (Web aplikacije, FIPU). Pokreni backend s npm run dev, baseUrl je http://localhost:3000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60772587",
+    "_collection_link": "https://go.postman.co/collection/60772587-c087260d-1fcb-4a21-9fc8-b526022dbce7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Edge cases",
+      "item": [
+        {
+          "name": "Životinja ne postoji (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/animals/99",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "animals", "99"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Id nije broj (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/animals/abc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "animals", "abc"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registracija s neispravnim podacima (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ime\": \"\",\n  \"prezime\": \"Ivić\",\n  \"email\": \"iva@mail\",\n  \"lozinka\": \"lozinka\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registracija s postojećim emailom (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ime\": \"Ana\",\n  \"prezime\": \"Anić\",\n  \"email\": \"ANA@mail.hr\",\n  \"lozinka\": \"lozinka123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Prijava s krivom lozinkom (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@mail.hr\",\n  \"lozinka\": \"kriva1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zahtjev za rezerviranu životinju (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"upitnik\": {\n    \"stanovanje\": \"stan\",\n    \"imaDvoriste\": false,\n    \"drugeZivotinje\": \"nema\",\n    \"iskustvo\": \"prvi put\",\n    \"poruka\": \"Radim od kuće.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/animals/3/requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "animals", "3", "requests"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zahtjev s neispravnim upitnikom (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"upitnik\": {\n    \"stanovanje\": \"šator\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/animals/1/requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "animals", "1", "requests"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Nepoznat status (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"bla\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/requests/1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "requests", "1", "status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Zahtjev ne postoji (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"u_obradi\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/requests/99/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "requests", "99", "status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Azil ne postoji (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shelters/99",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shelters", "99"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ruta ne postoji (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nesto",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "nesto"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sve životinje",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/animals",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "animals"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Jedna životinja",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/animals/2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "animals", "2"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Novi zahtjev za udomljavanje",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"upitnik\": {\n    \"stanovanje\": \"stan\",\n    \"imaDvoriste\": false,\n    \"drugeZivotinje\": \"nema\",\n    \"iskustvo\": \"prvi put\",\n    \"poruka\": \"Radim od kuće.\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/animals/1/requests",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "animals", "1", "requests"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Registracija",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ime\": \"Iva\",\n  \"prezime\": \"Ivić\",\n  \"email\": \"iva@mail.hr\",\n  \"lozinka\": \"lozinka12\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prijava",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ana@mail.hr\",\n  \"lozinka\": \"lozinka123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Moji zahtjevi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/requests/mine",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requests", "mine"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Promjena statusa",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"dogovoren_posjet\",\n  \"komentar\": \"Subota u 10h\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/requests/1/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requests", "1", "status"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Svi azili",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/shelters",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "shelters"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Jedan azil",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/shelters/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "shelters", "1"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
