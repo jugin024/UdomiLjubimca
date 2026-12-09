@@ -3,6 +3,7 @@ import cors from 'cors';
 import animalsRouter from './routes/animals.js';
 import authRouter from './routes/auth.js';
 import requestsRouter from './routes/requests.js';
+import sheltersRouter from './routes/shelters.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get('/health', (req, res) => {
 app.use('/api/animals', animalsRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/requests', requestsRouter);
+app.use('/api/shelters', sheltersRouter);
 
 // nepostojevca ruta
 app.use((req, res) => {

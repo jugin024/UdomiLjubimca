@@ -11,6 +11,7 @@ export const zivotinje = [
     opis: 'Razigran i voli djecu.',
     slike: ['/slike/rex.jpg'],
     status: 'dostupna',
+    azilId: 1,
   },
   {
     id: 2,
@@ -23,6 +24,7 @@ export const zivotinje = [
     opis: 'Mirna, voli kamin ili radijator.',
     slike: ['/slike/puci.jpg'],
     status: 'dostupna',
+    azilId: 1,
   },
   {
     id: 3,
@@ -35,6 +37,7 @@ export const zivotinje = [
     opis: 'Dobro se slaže s drugim psima i malom djecom.',
     slike: ['/slike/luna.jpg'],
     status: 'rezervirana',
+    azilId: 1,
   },
   {
     id: 4,
@@ -47,6 +50,7 @@ export const zivotinje = [
     opis: 'Jede jako puno mrkve.',
     slike: ['/slike/zeko.jpg'],
     status: 'dostupna',
+    azilId: 1,
   },
   {
     id: 5,
@@ -59,6 +63,7 @@ export const zivotinje = [
     opis: 'Pjevuši uz  svitanje zore.',
     slike: ['/slike/kiki.jpg'],
     status: 'udomljena',
+    azilId: 2,
   },
   {
     id: 6,
@@ -71,6 +76,7 @@ export const zivotinje = [
     opis: 'Navečer je najaktivniji.',
     slike: ['/slike/grga.jpg'],
     status: 'dostupna',
+    azilId: 2,
   },
   {
     id: 7,
@@ -83,6 +89,7 @@ export const zivotinje = [
     opis: 'Glasan i pričljiv, zna nekoliko pozdrava.',
     slike: ['/slike/koko.jpg'],
     status: 'dostupna',
+    azilId: 2,
   },
   {
     id: 8,
@@ -95,6 +102,7 @@ export const zivotinje = [
     opis: 'Spor, te mu je potreban  akvaterarij.',
     slike: ['/slike/sime.jpg'],
     status: 'dostupna',
+    azilId: 2,
   },
   {
     id: 9,
@@ -107,6 +115,7 @@ export const zivotinje = [
     opis: 'Miran i naviknut na ljude, treba mu ispust i štala.',
     slike: ['/slike/lipi.jpg'],
     status: 'dostupna',
+    azilId: 3,
   },
   {
     id: 10,
@@ -119,6 +128,7 @@ export const zivotinje = [
     opis: 'Živi u hladnoj vodi, potreban akvarij +100l',
     slike: ['/slike/mico.jpg'],
     status: 'rezervirana',
+    azilId: 3,
   },
   {
     id: 11,
@@ -131,5 +141,6 @@ export const zivotinje = [
     opis: 'Noćna životinja, dan većinom prespava.',
     slike: ['/slike/boki.jpg'],
     status: 'dostupna',
+    azilId: 3,
   },
 ];
